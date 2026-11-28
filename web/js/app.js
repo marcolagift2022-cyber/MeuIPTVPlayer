@@ -111,9 +111,8 @@
       if (!info || String(info.auth) !== '1') return cb('Usuário ou senha incorretos.');
       if (info.status && String(info.status).toLowerCase() !== 'active') return cb('Sua conta está com status: ' + info.status);
       acc.exp = parseInt(info.exp_date, 10) || 0;
-      // Formato dos canais ao vivo: HLS (.m3u8) quando o painel permite; senão MPEG-TS
-      var fmts = asArray(info.allowed_output_formats);
-      acc.fmt = !fmts.length || fmts.indexOf('m3u8') >= 0 ? 'm3u8' : 'ts';
+      // Canais ao vivo sempre em HLS (.m3u8): no MPEG-TS o canal travava quando o servidor reiniciava
+      acc.fmt = 'm3u8';
       cb(null);
     });
   }
@@ -211,7 +210,7 @@
         var o = arr[i];
         if (kind === 'live') {
           out.push({ id: str(o.stream_id), name: str(o.name), icon: o.stream_icon || null, kind: 'live', cat: str(o.category_id),
-            url: base + '/live/' + u + '/' + p + '/' + o.stream_id + '.ts' });
+            url: base + '/live/' + u + '/' + p + '/' + o.stream_id + '.m3u8' });
         } else if (kind === 'movie') {
           out.push({ id: str(o.stream_id), name: str(o.name), icon: o.stream_icon || null, kind: 'movie', cat: str(o.category_id),
             url: base + '/movie/' + u + '/' + p + '/' + o.stream_id + '.' + (o.container_extension || 'mp4') });

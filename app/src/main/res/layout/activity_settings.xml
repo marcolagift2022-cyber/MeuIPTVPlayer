@@ -50,40 +50,9 @@
                 style="@style/SettingsTitle"
                 android:text="Reprodução" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="Formato dos canais ao vivo"
-                android:textColor="@color/text"
-                android:textSize="16sp" />
-
-            <RadioGroup
-                android:id="@+id/fmt_group"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <RadioButton
-                    android:id="@+id/fmt_ts"
-                    style="@style/SettingsOption"
-                    android:text="MPEG-TS (padrão)" />
-
-                <RadioButton
-                    android:id="@+id/fmt_hls"
-                    style="@style/SettingsOption"
-                    android:layout_marginStart="12dp"
-                    android:text="HLS" />
-            </RadioGroup>
-
-            <TextView
-                style="@style/SettingsHint"
-                android:text="Se algum canal não abrir ou ficar travando, experimente trocar." />
-
             <CheckBox
                 android:id="@+id/auto_next"
                 style="@style/SettingsOption"
-                android:layout_marginTop="10dp"
                 android:text="Tocar o próximo episódio automaticamente" />
         </LinearLayout>
 

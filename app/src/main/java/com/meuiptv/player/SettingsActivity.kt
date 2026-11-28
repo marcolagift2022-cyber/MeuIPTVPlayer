@@ -3,8 +3,6 @@ package com.meuiptv.player
 import android.os.Bundle
 import android.widget.Button
 import android.widget.CheckBox
-import android.widget.RadioButton
-import android.widget.RadioGroup
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -16,7 +14,7 @@ import coil.annotation.ExperimentalCoilApi
 import coil.imageLoader
 import java.util.Locale
 
-/** Tela de Configurações: teste de internet, formato dos canais, próximo episódio, controle dos pais e cache. */
+/** Tela de Configurações: teste de internet, próximo episódio, controle dos pais e cache. */
 @OptIn(ExperimentalCoilApi::class)
 class SettingsActivity : AppCompatActivity() {
 
@@ -26,22 +24,9 @@ class SettingsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
 
-        // Formato dos canais ao vivo
-        val ts = findViewById<RadioButton>(R.id.fmt_ts)
-        val hls = findViewById<RadioButton>(R.id.fmt_hls)
-        if (Settings.liveFormat == "hls") hls.isChecked = true else ts.isChecked = true
-        findViewById<RadioGroup>(R.id.fmt_group).setOnCheckedChangeListener { _, checkedId ->
-            val format = if (checkedId == R.id.fmt_hls) "hls" else "ts"
-            if (format != Settings.liveFormat) {
-                Settings.liveFormat = format
-                Repository.refresh() // as listas são montadas de novo com o formato novo
-                toast(if (format == "hls") "Canais ao vivo em HLS" else "Canais ao vivo em MPEG-TS")
-            }
-        }
-        ts.requestFocus()
-
         // Próximo episódio automático
         val autoNext = findViewById<CheckBox>(R.id.auto_next)
+        autoNext.requestFocus()
         autoNext.isChecked = Settings.autoNextEpisode
         autoNext.setOnCheckedChangeListener { _, checked -> Settings.autoNextEpisode = checked }
 

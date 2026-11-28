@@ -19,12 +19,8 @@ object Settings {
         sp = context.applicationContext.getSharedPreferences("meu_iptv", Context.MODE_PRIVATE)
     }
 
-    /** "ts" (MPEG-TS) ou "hls" (.m3u8) para os canais ao vivo. */
-    var liveFormat: String
-        get() = sp.getString("live_format", "ts") ?: "ts"
-        set(v) = sp.edit().putString("live_format", v).apply()
-
-    val liveExtension: String get() = if (liveFormat == "hls") "m3u8" else "ts"
+    /** Canais ao vivo sempre em HLS (.m3u8): no MPEG-TS o canal travava quando o servidor reiniciava. */
+    const val liveExtension = "m3u8"
 
     var autoNextEpisode: Boolean
         get() = sp.getBoolean("auto_next", true)

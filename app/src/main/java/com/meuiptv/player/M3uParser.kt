@@ -25,7 +25,9 @@ object M3uParser {
                     tvgNameRegex.find(l)?.groupValues?.get(1)?.ifBlank { null } ?: "Sem nome"
                 }
             } else if (l.isNotEmpty() && !l.startsWith("#") && name != null) {
-                out += Item(id = l, name = name, icon = logo, kind = kindOf(l), url = l, categoryId = group)
+                val kind = kindOf(l)
+                val url = if (kind == Kind.LIVE) toHls(l) else l
+                out += Item(id = l, name = name, icon = logo, kind = kind, url = url, categoryId = group)
                 name = null
             }
             line = reader.readLine()
@@ -43,6 +45,22 @@ object M3uParser {
             }
         }
         return ""
+    }
+
+    /**
+     * Canal ao vivo sempre em HLS (.m3u8): no MPEG-TS o canal travava quando o servidor reiniciava.
+     * ".../123.ts" vira ".../123.m3u8"; link Xtream sem extensão (".../usuario/senha/123") ganha ".m3u8".
+     */
+    private fun toHls(url: String): String {
+        val q = url.indexOf('?')
+        val path = if (q >= 0) url.substring(0, q) else url
+        val query = if (q >= 0) url.substring(q) else ""
+        val last = path.substringAfterLast('/')
+        return when {
+            path.endsWith(".ts", ignoreCase = true) -> path.dropLast(3) + ".m3u8" + query
+            last.isNotEmpty() && last.all { it.isDigit() } -> "$path.m3u8$query"
+            else -> url
+        }
     }
 
     private fun kindOf(url: String): String {
