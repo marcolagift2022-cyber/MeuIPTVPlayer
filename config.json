@@ -5,7 +5,7 @@
   ],
   "aviso": "",
   "user_agent": "",
-  "versao": 37,
+  "versao": 38,
   "atualizacao_obrigatoria": false,
-  "mensagem_atualizacao": "Novidade: ao tocar num filme ou série, agora aparece a sinopse, a nota e o ano antes de assistir. Nas séries, escolha a temporada e o episódio."
+  "mensagem_atualizacao": "Atualização: os canais ao vivo agora rodam em HLS. Acabou o travamento quando o canal reinicia — não precisa mais trocar de canal e voltar."
 }
